@@ -1,0 +1,1253 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Manual | Interest-Free Savings Pool Calculator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-green: #1a5632;
+            --secondary-green: #2d7a4d;
+            --gold: #d4af37;
+            --light-green: #e8f5e9;
+            --text-dark: #333;
+            --text-light: #666;
+            --bg-light: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            color: var(--text-dark);
+            background: var(--bg-light);
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--secondary-green) 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .header .bismillah {
+            font-family: 'Traditional Arabic', 'Scheherazade', serif;
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .header .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .header .version {
+            margin-top: 20px;
+            padding: 8px 20px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 20px;
+            display: inline-block;
+            font-size: 0.9rem;
+        }
+
+        /* Navigation */
+        .nav-container {
+            background: white;
+            border-bottom: 3px solid var(--primary-green);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .nav ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .nav a {
+            display: block;
+            padding: 15px 20px;
+            color: var(--primary-green);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+        }
+
+        .nav a:hover {
+            background: var(--light-green);
+            border-bottom-color: var(--gold);
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Sections */
+        section {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        section h2 {
+            color: var(--primary-green);
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--light-green);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        section h3 {
+            color: var(--secondary-green);
+            font-size: 1.3rem;
+            margin: 30px 0 15px 0;
+        }
+
+        section h4 {
+            color: var(--text-dark);
+            font-size: 1.1rem;
+            margin: 20px 0 10px 0;
+        }
+
+        p {
+            margin-bottom: 15px;
+            color: var(--text-dark);
+        }
+
+        /* Lists */
+        ul, ol {
+            margin: 15px 0 20px 25px;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        /* Info Boxes */
+        .info-box {
+            padding: 20px 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .info-box.tip {
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            border-left: 5px solid #1976d2;
+        }
+
+        .info-box.warning {
+            background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+            border-left: 5px solid #f57c00;
+        }
+
+        .info-box.success {
+            background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+            border-left: 5px solid var(--primary-green);
+        }
+
+        .info-box.islamic {
+            background: linear-gradient(135deg, #fff9e6, #fff3cd);
+            border-left: 5px solid var(--gold);
+        }
+
+        .info-box h4 {
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+
+        .info-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Screenshots/Images placeholder */
+        .screenshot {
+            background: linear-gradient(135deg, #f5f5f5, #e0e0e0);
+            border: 2px dashed #ccc;
+            border-radius: 10px;
+            padding: 40px;
+            text-align: center;
+            color: var(--text-light);
+            margin: 20px 0;
+        }
+
+        .screenshot-label {
+            font-style: italic;
+            font-size: 0.9rem;
+        }
+
+        /* Steps */
+        .steps {
+            counter-reset: step-counter;
+        }
+
+        .step {
+            position: relative;
+            padding: 20px 20px 20px 80px;
+            margin: 20px 0;
+            background: var(--bg-light);
+            border-radius: 10px;
+            border-left: 4px solid var(--primary-green);
+        }
+
+        .step::before {
+            counter-increment: step-counter;
+            content: counter(step-counter);
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 40px;
+            height: 40px;
+            background: var(--primary-green);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .step h4 {
+            margin-top: 0;
+            color: var(--primary-green);
+        }
+
+        /* Tables */
+        .table-container {
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: var(--primary-green);
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background: var(--light-green);
+        }
+
+        /* Code/Field references */
+        code, .field {
+            background: #f0f0f0;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-family: 'Consolas', monospace;
+            font-size: 0.9rem;
+        }
+
+        .field {
+            background: var(--light-green);
+            color: var(--primary-green);
+            font-weight: 600;
+        }
+
+        /* Formula box */
+        .formula {
+            background: #263238;
+            color: #80cbc4;
+            padding: 20px 25px;
+            border-radius: 10px;
+            font-family: 'Consolas', monospace;
+            margin: 20px 0;
+            overflow-x: auto;
+        }
+
+        .formula .label {
+            color: #ffcc80;
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        /* Example box */
+        .example {
+            background: linear-gradient(135deg, #fafafa, #f0f0f0);
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 20px 0;
+        }
+
+        .example h4 {
+            color: var(--primary-green);
+            margin-top: 0;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .example-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .example-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .example-item .label {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .example-item .value {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary-green);
+            margin-top: 5px;
+        }
+
+        /* FAQ Accordion */
+        .faq-item {
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            background: var(--bg-light);
+            padding: 18px 20px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s ease;
+        }
+
+        .faq-question:hover {
+            background: var(--light-green);
+        }
+
+        .faq-question::after {
+            content: '+';
+            font-size: 1.5rem;
+            color: var(--primary-green);
+        }
+
+        .faq-item.open .faq-question::after {
+            content: '−';
+        }
+
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .faq-item.open .faq-answer {
+            padding: 20px;
+            max-height: 500px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-green);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        footer .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        footer a {
+            color: var(--gold);
+            text-decoration: none;
+        }
+
+        footer .copyright {
+            margin-top: 20px;
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+
+        /* Print Styles */
+        @media print {
+            .nav-container {
+                display: none;
+            }
+            
+            section {
+                break-inside: avoid;
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+            
+            .header {
+                background: white !important;
+                color: black !important;
+                border-bottom: 3px solid var(--primary-green);
+            }
+            
+            .header .bismillah {
+                color: var(--primary-green) !important;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            section {
+                padding: 25px;
+            }
+            
+            .step {
+                padding-left: 70px;
+            }
+            
+            .nav a {
+                padding: 12px 15px;
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Quick Reference Card */
+        .quick-ref {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .quick-ref-card {
+            background: white;
+            border: 2px solid var(--light-green);
+            border-radius: 12px;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .quick-ref-card:hover {
+            border-color: var(--primary-green);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(26, 86, 50, 0.15);
+        }
+
+        .quick-ref-card h4 {
+            color: var(--primary-green);
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quick-ref-card p {
+            font-size: 0.95rem;
+            margin-bottom: 0;
+        }
+
+        /* Icon styling */
+        .icon {
+            font-size: 1.3rem;
+        }
+
+        /* Glossary */
+        .glossary-term {
+            display: grid;
+            grid-template-columns: 180px 1fr;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .glossary-term:last-child {
+            border-bottom: none;
+        }
+
+        .glossary-term dt {
+            font-weight: 700;
+            color: var(--primary-green);
+        }
+
+        .glossary-term dd {
+            color: var(--text-dark);
+        }
+
+        @media (max-width: 500px) {
+            .glossary-term {
+                grid-template-columns: 1fr;
+                gap: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="bismillah">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+        <h1>Interest-Free Savings Pool Calculator</h1>
+        <p class="subtitle">Complete User Manual for Halal Community-Based Group Financing</p>
+        <div class="version">Version 1.0 | December 2025</div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav-container">
+        <div class="nav">
+            <ul>
+                <li><a href="#introduction">Introduction</a></li>
+                <li><a href="#getting-started">Getting Started</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#how-to-use">How to Use</a></li>
+                <li><a href="#calculations">Calculations</a></li>
+                <li><a href="#lottery">Lottery System</a></li>
+                <li><a href="#examples">Examples</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#glossary">Glossary</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Section 1: Introduction -->
+        <section id="introduction">
+            <h2><span class="icon">📖</span> Introduction</h2>
+            
+            <p>Welcome to the <strong>Interest-Free Savings Pool Calculator</strong>, a digital tool designed to facilitate halal (Islamic-compliant) group financing. This calculator helps communities, families, and organizations manage rotating savings pools—a time-honored method of collective financing that avoids interest (riba).</p>
+
+            <div class="info-box islamic">
+                <h4>🕌 A Halal Financing Alternative</h4>
+                <p>This savings pool system aligns with Islamic principles by eliminating interest-based transactions. All participants contribute equally, and funds are distributed through a fair lottery system, ensuring no one pays or receives interest.</p>
+            </div>
+
+            <h3>What is a Savings Pool?</h3>
+            <p>A savings pool (also known by various cultural names) is a group financing arrangement where participants contribute a fixed amount regularly. Each period, the pooled funds are given to one member selected by lottery. This continues until every member has received the pool once.</p>
+
+            <h3>Cultural Names for This System</h3>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Region/Culture</th>
+                            <th>Common Name</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Arabic-speaking countries</td><td>Jamaiyah (جمعية)</td></tr>
+                        <tr><td>South Asia (India, Pakistan)</td><td>Committee, Chit Fund</td></tr>
+                        <tr><td>Caribbean</td><td>Sou-Sou, Susu</td></tr>
+                        <tr><td>Latin America</td><td>Tandas, Cundina</td></tr>
+                        <tr><td>Philippines</td><td>Paluwagan</td></tr>
+                        <tr><td>Korea</td><td>Kye</td></tr>
+                        <tr><td>Africa</td><td>Stokvel, Esusu</td></tr>
+                        <tr><td>Indonesia</td><td>Arisan</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Who Should Use This Tool?</h3>
+            <ul>
+                <li><strong>Community Organizers</strong> — Setting up group financing for homes, vehicles, or equipment</li>
+                <li><strong>Family Groups</strong> — Managing collective savings for major purchases</li>
+                <li><strong>Small Business Cooperatives</strong> — Financing business equipment or inventory</li>
+                <li><strong>Masjid/Community Centers</strong> — Facilitating halal financing programs</li>
+                <li><strong>Financial Educators</strong> — Demonstrating interest-free financing concepts</li>
+            </ul>
+        </section>
+
+        <!-- Section 2: Getting Started -->
+        <section id="getting-started">
+            <h2><span class="icon">🚀</span> Getting Started</h2>
+
+            <h3>System Requirements</h3>
+            <p>The Interest-Free Savings Pool Calculator runs in any modern web browser. No installation required.</p>
+            <ul>
+                <li>✅ Google Chrome (recommended)</li>
+                <li>✅ Mozilla Firefox</li>
+                <li>✅ Microsoft Edge</li>
+                <li>✅ Safari</li>
+                <li>✅ Mobile browsers (iOS Safari, Chrome for Android)</li>
+            </ul>
+
+            <h3>Opening the Calculator</h3>
+            <div class="steps">
+                <div class="step">
+                    <h4>Locate the File</h4>
+                    <p>Find the <code>interest-free-pool-calculator.html</code> file on your computer or device.</p>
+                </div>
+                <div class="step">
+                    <h4>Open in Browser</h4>
+                    <p>Double-click the file or right-click and select "Open with" → your preferred browser.</p>
+                </div>
+                <div class="step">
+                    <h4>Start Using</h4>
+                    <p>The calculator loads immediately with pre-filled example values. You can modify these to match your pool.</p>
+                </div>
+            </div>
+
+            <div class="info-box tip">
+                <h4>💡 Tip: Bookmark for Easy Access</h4>
+                <p>Once the file is open in your browser, bookmark it (Ctrl+D or Cmd+D) for quick access whenever you need to run calculations.</p>
+            </div>
+        </section>
+
+        <!-- Section 3: Features Overview -->
+        <section id="features">
+            <h2><span class="icon">⭐</span> Features Overview</h2>
+
+            <div class="quick-ref">
+                <div class="quick-ref-card">
+                    <h4><span class="icon">📊</span> Pool Configuration</h4>
+                    <p>Enter target amount, number of participants, and optional item name. Supports 8 major currencies.</p>
+                </div>
+                <div class="quick-ref-card">
+                    <h4><span class="icon">🧮</span> Auto-Calculation</h4>
+                    <p>Instantly calculates monthly contributions, pool duration, and payout amounts.</p>
+                </div>
+                <div class="quick-ref-card">
+                    <h4><span class="icon">🎲</span> Lottery Simulator</h4>
+                    <p>Simulate monthly draws to select winners fairly and randomly from remaining participants.</p>
+                </div>
+                <div class="quick-ref-card">
+                    <h4><span class="icon">📋</span> Participant Tracking</h4>
+                    <p>Visual table showing each participant's status, contributions, and payout timing.</p>
+                </div>
+                <div class="quick-ref-card">
+                    <h4><span class="icon">📈</span> Progress Indicator</h4>
+                    <p>Real-time progress bar showing how many participants have received their payouts.</p>
+                </div>
+                <div class="quick-ref-card">
+                    <h4><span class="icon">💱</span> Multi-Currency</h4>
+                    <p>Supports USD, EUR, GBP, MYR, AED, EGP, INR, and PKR currency formats.</p>
+                </div>
+            </div>
+
+            <h3>Supported Currencies</h3>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Symbol</th>
+                            <th>Currency</th>
+                            <th>Region</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>$</td><td>US Dollar (USD)</td><td>United States</td></tr>
+                        <tr><td>€</td><td>Euro (EUR)</td><td>European Union</td></tr>
+                        <tr><td>£</td><td>British Pound (GBP)</td><td>United Kingdom</td></tr>
+                        <tr><td>RM</td><td>Malaysian Ringgit (MYR)</td><td>Malaysia</td></tr>
+                        <tr><td>AED</td><td>UAE Dirham (AED)</td><td>United Arab Emirates</td></tr>
+                        <tr><td>EGP</td><td>Egyptian Pound (EGP)</td><td>Egypt</td></tr>
+                        <tr><td>₹</td><td>Indian Rupee (INR)</td><td>India</td></tr>
+                        <tr><td>PKR</td><td>Pakistani Rupee (PKR)</td><td>Pakistan</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Section 4: How to Use -->
+        <section id="how-to-use">
+            <h2><span class="icon">📝</span> How to Use the Calculator</h2>
+
+            <h3>Step-by-Step Guide</h3>
+
+            <div class="steps">
+                <div class="step">
+                    <h4>Select Your Currency</h4>
+                    <p>Click the currency dropdown menu and select the appropriate currency for your pool. This affects how all monetary values are displayed.</p>
+                </div>
+
+                <div class="step">
+                    <h4>Enter the Target Amount</h4>
+                    <p>In the <span class="field">Target Amount</span> field, enter the total cost of the item or goal your pool is financing. For example: 75,000 for a container home.</p>
+                </div>
+
+                <div class="step">
+                    <h4>Enter Number of Participants</h4>
+                    <p>In the <span class="field">Number of Participants</span> field, enter how many people will join the pool. Minimum is 2, maximum is 100.</p>
+                </div>
+
+                <div class="step">
+                    <h4>Add Item Name (Optional)</h4>
+                    <p>In the <span class="field">Item/Purpose Name</span> field, describe what the pool is financing. This helps with documentation and explanations.</p>
+                </div>
+
+                <div class="step">
+                    <h4>Calculate Pool Details</h4>
+                    <p>Click the green <strong>"Calculate Pool Details"</strong> button. The results panel will appear with all calculated values.</p>
+                </div>
+
+                <div class="step">
+                    <h4>Review Results</h4>
+                    <p>Review the summary cards showing monthly contribution, pool duration, monthly total, and payout amount per winner.</p>
+                </div>
+
+                <div class="step">
+                    <h4>Use the Lottery Simulator (Optional)</h4>
+                    <p>Use the lottery section to simulate monthly draws and track which participants have received their payouts.</p>
+                </div>
+            </div>
+
+            <div class="info-box warning">
+                <h4>⚠️ Important Notes</h4>
+                <p><strong>Data Not Saved:</strong> This calculator runs locally in your browser. When you close or refresh the page, all entered data and lottery results are cleared. Consider taking screenshots or notes of important results.</p>
+            </div>
+
+            <h3>Input Field Specifications</h3>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Field</th>
+                            <th>Type</th>
+                            <th>Constraints</th>
+                            <th>Example</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Currency</td>
+                            <td>Dropdown</td>
+                            <td>8 options available</td>
+                            <td>$ USD</td>
+                        </tr>
+                        <tr>
+                            <td>Target Amount</td>
+                            <td>Number</td>
+                            <td>Greater than 0</td>
+                            <td>75000</td>
+                        </tr>
+                        <tr>
+                            <td>Participants</td>
+                            <td>Number</td>
+                            <td>2 to 100</td>
+                            <td>10</td>
+                        </tr>
+                        <tr>
+                            <td>Item Name</td>
+                            <td>Text</td>
+                            <td>Optional, any text</td>
+                            <td>Container Home</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Section 5: Understanding Calculations -->
+        <section id="calculations">
+            <h2><span class="icon">🧮</span> Understanding the Calculations</h2>
+
+            <h3>Core Formula</h3>
+            <p>The calculator uses a simple, transparent formula to determine monthly contributions:</p>
+
+            <div class="formula">
+                <span class="label">Monthly Contribution Formula:</span>
+                Monthly Contribution = Target Amount ÷ Number of Participants
+            </div>
+
+            <h3>Key Calculations Explained</h3>
+
+            <h4>1. Monthly Contribution</h4>
+            <p>This is the amount each participant must contribute every month. It is calculated by dividing the target amount by the number of participants.</p>
+            <div class="formula">
+                <span class="label">Example:</span>
+                $75,000 ÷ 10 participants = $7,500 per month per person
+            </div>
+
+            <h4>2. Pool Duration</h4>
+            <p>The pool runs for as many months as there are participants. This ensures everyone receives the pool exactly once.</p>
+            <div class="formula">
+                <span class="label">Formula:</span>
+                Pool Duration = Number of Participants (in months)
+            </div>
+
+            <h4>3. Monthly Pool Total</h4>
+            <p>This is the total amount collected each month from all participants. It equals the target amount.</p>
+            <div class="formula">
+                <span class="label">Formula:</span>
+                Monthly Pool = Monthly Contribution × Number of Participants
+                <br><br>
+                Example: $7,500 × 10 = $75,000 collected each month
+            </div>
+
+            <h4>4. Total Contribution Per Participant</h4>
+            <p>Over the entire pool duration, each participant contributes an amount equal to the target amount—the same amount they will eventually receive.</p>
+            <div class="formula">
+                <span class="label">Formula:</span>
+                Total Contribution = Monthly Contribution × Pool Duration
+                <br><br>
+                Example: $7,500 × 10 months = $75,000 total per person
+            </div>
+
+            <div class="info-box success">
+                <h4>✅ Why This System is Fair</h4>
+                <p>Every participant contributes exactly the same total amount ($75,000 in our example) and receives exactly the same payout ($75,000). The only variable is <em>timing</em>—when each person receives their payout is determined by the lottery draw.</p>
+            </div>
+
+            <h3>Timing Implications</h3>
+            <p>When a participant wins the lottery affects their contribution pattern:</p>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Draw Month</th>
+                            <th>Contributed Before Payout</th>
+                            <th>Contribute After Payout</th>
+                            <th>Benefit/Trade-off</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Month 1 (Early)</td>
+                            <td>$7,500 (1 month)</td>
+                            <td>$67,500 (9 months)</td>
+                            <td>Get funds early, pay remainder over time</td>
+                        </tr>
+                        <tr>
+                            <td>Month 5 (Middle)</td>
+                            <td>$37,500 (5 months)</td>
+                            <td>$37,500 (5 months)</td>
+                            <td>Balanced timing</td>
+                        </tr>
+                        <tr>
+                            <td>Month 10 (Late)</td>
+                            <td>$75,000 (10 months)</td>
+                            <td>$0 (0 months)</td>
+                            <td>Build savings, receive at end</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Section 6: Lottery System -->
+        <section id="lottery">
+            <h2><span class="icon">🎲</span> Using the Lottery System</h2>
+
+            <h3>About the Lottery Draw</h3>
+            <p>The lottery system simulates a fair, random selection process. Each month, one participant who has not yet received the pool is randomly selected as the winner.</p>
+
+            <div class="info-box tip">
+                <h4>💡 Lottery Fairness</h4>
+                <p>The lottery uses JavaScript's built-in random number generator. Each remaining participant has an equal chance of being selected. Once selected, a participant cannot win again.</p>
+            </div>
+
+            <h3>How to Use the Lottery Simulator</h3>
+
+            <div class="steps">
+                <div class="step">
+                    <h4>Select the Month</h4>
+                    <p>Use the month dropdown to select which month's draw you want to simulate. You must draw months in order (Month 1 first, then Month 2, etc.).</p>
+                </div>
+
+                <div class="step">
+                    <h4>Click "Draw Winner"</h4>
+                    <p>Press the golden "Draw Winner" button. The system will randomly select one participant from those who haven't won yet.</p>
+                </div>
+
+                <div class="step">
+                    <h4>View Results</h4>
+                    <p>The winner announcement appears below the button, showing the participant number and their contribution breakdown.</p>
+                </div>
+
+                <div class="step">
+                    <h4>Track Progress</h4>
+                    <p>The participant table updates to show who has received their payout. The progress bar at the top reflects completion percentage.</p>
+                </div>
+
+                <div class="step">
+                    <h4>Continue Drawing</h4>
+                    <p>The month selector automatically advances to the next month. Continue drawing until all participants have been selected.</p>
+                </div>
+            </div>
+
+            <h3>Lottery Controls</h3>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Control</th>
+                            <th>Function</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Month Dropdown</strong></td>
+                            <td>Select which month to draw for (must be sequential)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Draw Winner Button</strong></td>
+                            <td>Execute the random selection for the selected month</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Reset All Draws Button</strong></td>
+                            <td>Clear all lottery results and start fresh</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Understanding the Participant Table</h3>
+            <p>After running the lottery, the participant table displays:</p>
+            <ul>
+                <li><strong>Participant #</strong> — The participant's assigned number</li>
+                <li><strong>Draw Month</strong> — Which month they were selected (or "Not yet drawn")</li>
+                <li><strong>Total Contributed by Draw</strong> — Amount they had contributed when receiving their payout</li>
+                <li><strong>Remaining to Contribute</strong> — Amount still owed after receiving payout</li>
+                <li><strong>Status</strong> — "Pending" or "✓ Received"</li>
+            </ul>
+
+            <div class="info-box warning">
+                <h4>⚠️ Simulation Only</h4>
+                <p>This lottery is for planning and demonstration purposes. For actual pools, you may want to conduct physical lottery draws with witnesses to ensure transparency and trust among participants.</p>
+            </div>
+        </section>
+
+        <!-- Section 7: Practical Examples -->
+        <section id="examples">
+            <h2><span class="icon">📐</span> Practical Examples</h2>
+
+            <h3>Example 1: Container Home Purchase</h3>
+            <div class="example">
+                <h4>🏠 Container Home Pool</h4>
+                <p>A group of 10 families wants to help each member purchase a $75,000 container home.</p>
+                <div class="example-grid">
+                    <div class="example-item">
+                        <div class="label">Target Amount</div>
+                        <div class="value">$75,000</div>
+                    </div>
+                    <div class="example-item">
+                        <div class="label">Participants</div>
+                        <div class="value">10</div>
+                    </div>
+                    <div class="example-item">
+                        <div class="label">Monthly Payment</div>
+                        <div class="value">$7,500</div>
+                    </div>
+                    <div class="example-item">
+                        <div class="label">Duration</div>
+                        <div class="value">10 months</div>
+                    </div>
+                </div>
+                <p style="margin-top: 15px;"><strong>How it works:</strong> Each family pays $7,500/month. Every month, one family is selected by lottery to receive $75,000 to purchase their home. After 10 months, all families have homes and all contributions are complete.</p>
+            </div>
+
+            <h3>Example 2: Small Business Equipment</h3>
+            <div class="example">
+                <h4>🛠️ Equipment Financing Pool</h4>
+                <p>5 small business owners want to each acquire equipment worth RM 25,000.</p>
+                <div class="example-grid">
+                    <div class="example-item">
+                        <div class="label">Target Amount</div>
+                        <div class="value">RM 25,000</div>
+                    </div>
+                    <div class="example-item">
+                        <div class="label">Participants</div>
+                        <div class="value">5</div>
+                    </div>
+                    <div class="example-item">
+                        <div class="label">Monthly Payment</div>
+                        <div class="value">RM 5,000</div>
+                    </div>
+                    <div class="example-item">
+                        <div class="label">Duration</div>
+                        <div class="value">5 months</div>
+                    </div>
+                </div>
+            </div>
+
+            <h3>Example 3: Family Savings Circle</h3>
+            <div class="example">
+                <h4>👨‍👩‍👧‍👦 Extended Family Pool</h4>
+                <p>20 extended family members create a savings pool for home improvements worth £10,000 each.</p>
+                <div class="example-grid">
+                    <div class="example-item">
+                        <div class="label">Target Amount</div>
+                        <div class="value">£10,000</div>
+                    </div>
+                    <div class="example-item">
+                        <div class="label">Participants</div>
+                        <div class="value">20</div>
+                    </div>
+                    <div class="example-item">
+                        <div class="label">Monthly Payment</div>
+                        <div class="value">£500</div>
+                    </div>
+                    <div class="example-item">
+                        <div class="label">Duration</div>
+                        <div class="value">20 months</div>
+                    </div>
+                </div>
+            </div>
+
+            <h3>Example 4: Vehicle Purchase Pool</h3>
+            <div class="example">
+                <h4>🚗 Vehicle Financing Pool</h4>
+                <p>8 colleagues want to each purchase a reliable used vehicle worth AED 40,000.</p>
+                <div class="example-grid">
+                    <div class="example-item">
+                        <div class="label">Target Amount</div>
+                        <div class="value">AED 40,000</div>
+                    </div>
+                    <div class="example-item">
+                        <div class="label">Participants</div>
+                        <div class="value">8</div>
+                    </div>
+                    <div class="example-item">
+                        <div class="label">Monthly Payment</div>
+                        <div class="value">AED 5,000</div>
+                    </div>
+                    <div class="example-item">
+                        <div class="label">Duration</div>
+                        <div class="value">8 months</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 8: FAQ -->
+        <section id="faq">
+            <h2><span class="icon">❓</span> Frequently Asked Questions</h2>
+
+            <div class="faq-item">
+                <div class="faq-question">Is this system truly interest-free?</div>
+                <div class="faq-answer">
+                    <p>Yes. In this system, every participant contributes and receives exactly the same total amount. There is no interest charged or paid. The only variable is timing—when each person receives their payout. This makes it compliant with Islamic finance principles that prohibit riba (interest).</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">What happens if someone can't make a monthly payment?</div>
+                <div class="faq-answer">
+                    <p>The calculator assumes all participants will make their payments. In practice, groups should establish clear rules about late payments, substitutions, or penalties before starting the pool. Consider having a written agreement signed by all participants.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">Can I change the number of participants after starting?</div>
+                <div class="faq-answer">
+                    <p>Changing participants mid-pool complicates the system significantly. It's best to finalize the participant count before the first contribution. If someone must leave, they may need to find a replacement willing to take over their position and obligations.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">Why can't I draw months out of order?</div>
+                <div class="faq-answer">
+                    <p>The lottery system is designed to simulate real-world pool operations where draws happen sequentially month by month. This ensures the participant tracking remains accurate and consistent.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">Is my data saved when I close the browser?</div>
+                <div class="faq-answer">
+                    <p>No. This calculator runs entirely in your browser and does not save data. When you refresh or close the page, all entered information and lottery results are cleared. Consider taking screenshots or exporting results for your records.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">Can I use this for amounts that don't divide evenly?</div>
+                <div class="faq-answer">
+                    <p>Yes. The calculator handles decimal amounts. For example, $10,000 ÷ 3 participants = $3,333.33 per month. In practice, you may want to round to convenient amounts or adjust the target slightly.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">How do I add my own currency?</div>
+                <div class="faq-answer">
+                    <p>The current version supports 8 currencies. To add more, you would need to edit the HTML file's currency dropdown. Contact the developer for customization requests or a future version with more currencies.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">Is the lottery truly random?</div>
+                <div class="faq-answer">
+                    <p>The lottery uses JavaScript's Math.random() function, which provides pseudo-random number generation. While suitable for simulation purposes, physical lottery methods (drawing names from a hat with witnesses) may be preferred for actual pools to build trust.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 9: Glossary -->
+        <section id="glossary">
+            <h2><span class="icon">📚</span> Glossary of Terms</h2>
+
+            <dl>
+                <div class="glossary-term">
+                    <dt>Target Amount</dt>
+                    <dd>The total sum each participant will eventually receive; the cost of the item being financed.</dd>
+                </div>
+                <div class="glossary-term">
+                    <dt>Monthly Contribution</dt>
+                    <dd>The fixed amount each participant pays every month into the pool.</dd>
+                </div>
+                <div class="glossary-term">
+                    <dt>Pool Duration</dt>
+                    <dd>The total length of the savings pool, equal to the number of participants (in months).</dd>
+                </div>
+                <div class="glossary-term">
+                    <dt>Monthly Pool Total</dt>
+                    <dd>The combined amount collected from all participants each month.</dd>
+                </div>
+                <div class="glossary-term">
+                    <dt>Lottery Draw</dt>
+                    <dd>The random selection process that determines which participant receives the pool each month.</dd>
+                </div>
+                <div class="glossary-term">
+                    <dt>Payout</dt>
+                    <dd>The full pool amount received by the lottery winner each month.</dd>
+                </div>
+                <div class="glossary-term">
+                    <dt>Riba</dt>
+                    <dd>Arabic term for interest or usury, which is prohibited in Islamic finance.</dd>
+                </div>
+                <div class="glossary-term">
+                    <dt>Jamaiyah</dt>
+                    <dd>Arabic name for a rotating savings pool or committee system.</dd>
+                </div>
+                <div class="glossary-term">
+                    <dt>Chit Fund</dt>
+                    <dd>South Asian term for a rotating savings and credit association.</dd>
+                </div>
+                <div class="glossary-term">
+                    <dt>Halal</dt>
+                    <dd>Permissible according to Islamic law; in finance, refers to interest-free and ethical practices.</dd>
+                </div>
+            </dl>
+        </section>
+
+        <!-- Section 10: Support -->
+        <section id="support">
+            <h2><span class="icon">🤝</span> Support & Contact</h2>
+
+            <p>This calculator was developed by <strong>Balanced Middle Path Solutions (BMPS)</strong> as part of our commitment to providing halal financial tools for Muslim communities worldwide.</p>
+
+            <div class="info-box success">
+                <h4>Need Customization?</h4>
+                <p>If you need additional features, currencies, or a customized version for your organization, please contact BMPS for professional development services.</p>
+            </div>
+
+            <h3>Suggested Best Practices for Pool Organizers</h3>
+            <ul>
+                <li>Create a written agreement signed by all participants before starting</li>
+                <li>Clearly define rules for missed payments and participant withdrawal</li>
+                <li>Conduct lottery draws with multiple witnesses present</li>
+                <li>Keep detailed records of all contributions and payouts</li>
+                <li>Consider having a neutral third party manage the pool funds</li>
+                <li>Verify all participants can afford the monthly commitment before joining</li>
+            </ul>
+
+            <div class="info-box islamic">
+                <h4>🕌 A Note on Islamic Finance</h4>
+                <p>This calculator is designed to facilitate interest-free group financing consistent with Islamic principles. However, users are encouraged to consult with qualified Islamic scholars if they have specific questions about the permissibility of their particular arrangement.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="logo">Balanced Middle Path Solutions</div>
+        <p>Providing halal financial tools and business intelligence solutions</p>
+        <p class="copyright">© 2025 Balanced Middle Path Solutions. All rights reserved.</p>
+        <p style="margin-top: 15px; font-size: 0.85rem;">
+            <a href="#">The Balanced Middle Path Academy, LLC</a>
+        </p>
+    </footer>
+
+    <!-- JavaScript for FAQ Accordion -->
+    <script>
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const faqItem = question.parentElement;
+                const isOpen = faqItem.classList.contains('open');
+                
+                // Close all other FAQs
+                document.querySelectorAll('.faq-item').forEach(item => {
+                    item.classList.remove('open');
+                });
+                
+                // Toggle current FAQ
+                if (!isOpen) {
+                    faqItem.classList.add('open');
+                }
+            });
+        });
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('.nav a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = link.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                if (targetSection) {
+                    targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
